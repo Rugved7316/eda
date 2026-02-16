@@ -1,0 +1,22 @@
+library(ggplot2)
+
+data <- data.frame(
+  Category = c("A", "B", "C", "D"),
+  Count = c(20, 15, 30, 10)
+)
+
+ggplot(data, aes(x = Category, y = Count)) +
+  geom_bar(stat = "identity", fill = "steelblue") +
+  labs(title = "Bar Plot of Categorical Data",
+       x = "Category",
+       y = "Count")
+
+data_continuous <- data.frame(
+  values = rnorm(100, mean = 50, sd = 10)
+)
+
+ggplot(data_continuous, aes(x = values)) +
+  geom_histogram(binwidth = 5, fill = "lightgreen", color = "black") +
+  labs(title = "Histogram of Continuous Data",
+       x = "Values",
+       y = "Frequency")

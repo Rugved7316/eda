@@ -1,0 +1,35 @@
+library(ggplot2)
+
+data <- data.frame(
+  x = c(1, 2, 3, 4, 5),
+  y = c(2, 4, 3, 6, 1)
+)
+
+ggplot(data, aes(x = x, y = y)) +
+  geom_point() +
+  labs(title = "Scatter Plot of Two-Dimensional Data",
+       x = "Variable X",
+       y = "Variable Y")
+
+ggplot(data, aes(x = x, y = y)) +
+  geom_line() +
+  labs(title = "Line Plot of Two-Dimensional Data",
+       x = "Variable X",
+       y = "Variable Y")
+
+density_data <- MASS::kde2d(data$x, data$y)
+
+ggplot(data.frame(x = density_data$x, y = density_data$y, z = c(density_data$z)),
+       aes(x = x, y = y, fill = z)) +
+  geom_raster() +
+  scale_fill_gradient(low = "white", high = "red") +
+  labs(title = "Heatmap of Two-Dimensional Data",
+       x = "Variable X",
+       y = "Variable Y")
+
+ggplot(data.frame(x = density_data$x, y = density_data$y, z = c(density_data$z)),
+       aes(x = x, y = y, z = z)) +
+  geom_contour(aes(z = z)) +
+  labs(title = "Contour Plot of Two-Dimensional Data",
+       x = "Variable X",
+       y = "Variable Y")

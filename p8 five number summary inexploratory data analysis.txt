@@ -1,0 +1,14 @@
+library(dplyr)
+
+data <- data.frame(values = c(10, 12, 15, 8, 20, 18, 11, 14, 16, 9))
+
+five_number_summary <- data %>%
+  summarize(
+    Minimum = min(values),
+    Q1 = quantile(values, 0.25),
+    Median = median(values),
+    Q3 = quantile(values, 0.75),
+    Maximum = max(values)
+  )
+
+print(five_number_summary)

@@ -1,0 +1,18 @@
+library(lattice)
+
+data <- data.frame(
+  group = factor(rep(c("A", "B", "C"), each = 10)),
+  x = rnorm(30, mean = c(10, 20, 30), sd = 5)
+)
+
+histogram(~ x | group, data = data,
+          xlab = "value", ylab = "frequency",
+          main = "Histograms by Group")
+
+bwplot(~ x | group, data = data,
+       xlab = "Group", ylab = "value",
+       main = "Boxplots by Group")
+
+xyplot(rnorm(30) ~ x | group, data = data,
+       xlab = "Variable x", ylab = "Variable y",
+       main = "Scatter Plots by Group")

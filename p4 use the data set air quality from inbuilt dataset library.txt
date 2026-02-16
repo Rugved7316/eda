@@ -1,0 +1,24 @@
+library(datasets)
+
+data("airquality")
+
+summary(airquality)
+
+boxplot(airquality$Ozone, main = "Boxplot of Ozone Levels")
+
+Q3 <- quantile(airquality$Ozone, 0.75, na.rm = TRUE)
+Q1 <- quantile(airquality$Ozone, 0.25, na.rm = TRUE)
+IQR <- Q3 - Q1
+
+lower_inner_fence <- Q1 - 1.5 * IQR
+upper_inner_fence <- Q3 + 1.5 * IQR
+lower_outer_fence <- Q1 - 3 * IQR
+upper_outer_fence <- Q3 + 3 * IQR
+
+sum(is.na(airquality))
+
+colSums(is.na(airquality))
+
+airquality$Ozone[is.na(airquality$Ozone)] <- mean(airquality$Ozone, na.rm = TRUE)
+
+hist(airquality$Ozone, main = "Histogram of Ozone Levels", xlab = "Ozone", col = "lightblue")

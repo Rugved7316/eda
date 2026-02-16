@@ -1,0 +1,35 @@
+install.packages("dplyr")
+library(dplyr)
+
+data <- data.frame(
+  name = c("Alice", "Bob", "Charlie", "David", "Emily"),
+  age = c(25, 30, 22, 28, 27),
+  city = c("New York", "Los Angeles", "Chicago", "London", "Paris")
+)
+
+filtered_data <- filter(data, age > 25)
+filtered_data
+
+selected_data <- select(data, name, age)
+selected_data
+
+arranged_data <- arrange(data, desc(age))
+arranged_data
+
+mutated_data <- mutate(data, is_adult = age >= 18)
+mutated_data
+
+summary_data <- summarize(data, mean_age = mean(age))
+summary_data
+
+grouped_data <- group_by(data, city)
+grouped_data
+
+summarized_grouped_data <- summarize(grouped_data, mean_age = mean(age))
+summarized_grouped_data
+
+result <- data %>%
+  filter(age > 25 & city == "New York") %>%
+  select(name)
+
+print(result)

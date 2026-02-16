@@ -1,0 +1,25 @@
+library(dplyr)
+
+step1 <- mtcars %>%
+group_by(cyl)
+step1
+
+step2 <- step1 %>%
+mutate(avg_mpg_per_cyl = mean(mpg))
+step2
+
+step3 <- step2 %>%
+rename(num_cylinders = cyl)
+step3
+
+step4 <- step3 %>%
+arrange(desc(avg_mpg_per_cyl))
+step4
+
+step5 <- step4 %>%
+filter(avg_mpg_per_cyl > 20)
+step5
+
+step6 <- step5 %>%
+select(num_cylinders, avg_mpg_per_cyl)
+step6
